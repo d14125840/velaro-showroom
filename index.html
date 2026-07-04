@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELARO - Premium Titanium & Acetate Eyewear</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <!-- Cursor Glow -->
+    <div id="cursor-glow" class="cursor-glow"></div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <a href="#hero" class="nav__logo">VELARO</a>
+        <div class="nav__links">
+            <a href="#collection" class="nav__link magnetic-btn">Collection</a>
+            <a href="#engineering" class="nav__link magnetic-btn">Engineering</a>
+            <button class="nav__cart magnetic-btn" id="cart-btn">Cart (0)</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero__content scroll-reveal">
+            <p class="hero__tagline">Engineered for the visionary</p>
+            <h1 class="hero__title">Precision<br>Crafted<br>Eyewear</h1>
+            <p class="hero__subtitle">Grade-5 Titanium. Hand-polished acetate. Zero compromise.</p>
+        </div>
+        <div class="hero__canvas-container">
+            <canvas id="webgl-canvas"></canvas>
+        </div>
+        <div class="hero__scroll-hint">
+            <span>Scroll to explore</span>
+            <div class="hero__scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Collection Section -->
+    <section class="collection" id="collection">
+        <div class="collection__header scroll-reveal">
+            <h2 class="section-title">The Collection</h2>
+            <p class="section-subtitle">Each frame is a statement of engineering excellence</p>
+        </div>
+        <div class="collection__3d-viewer">
+            <canvas id="detail-canvas"></canvas>
+            <div class="collection__cta" id="add-to-cart-container" style="opacity: 0; pointer-events: none;">
+                <button class="btn btn--primary magnetic-btn" id="add-to-cart-btn">
+                    Add to Cart &mdash; $890
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Engineering / Specs Section -->
+    <section class="engineering" id="engineering">
+        <div class="engineering__content scroll-reveal">
+            <h2 class="section-title">Engineering</h2>
+            <p class="section-subtitle">Materials that define the future of eyewear</p>
+        </div>
+        <div class="engineering__specs">
+            <div class="specs__controls scroll-reveal">
+                <button class="specs__btn specs__btn--active magnetic-btn" data-material="titanium">Titanium</button>
+                <button class="specs__btn magnetic-btn" data-material="acetate">Acetate</button>
+            </div>
+            <div class="specs__details scroll-reveal">
+                <div class="specs__detail" id="spec-titanium">
+                    <h3>Grade-5 Titanium</h3>
+                    <ul class="specs__list">
+                        <li><span class="specs__label">Weight</span><span class="specs__value">18g</span></li>
+                        <li><span class="specs__label">Tensile Strength</span><span class="specs__value">900 MPa</span></li>
+                        <li><span class="specs__label">Finish</span><span class="specs__value">Brushed Satin</span></li>
+                        <li><span class="specs__label">Corrosion Resistance</span><span class="specs__value">Exceptional</span></li>
+                        <li><span class="specs__label">Hypoallergenic</span><span class="specs__value">Yes</span></li>
+                    </ul>
+                </div>
+                <div class="specs__detail hidden" id="spec-acetate">
+                    <h3>Italian Mazzucchelli Acetate</h3>
+                    <ul class="specs__list">
+                        <li><span class="specs__label">Origin</span><span class="specs__value">Varese, Italy</span></li>
+                        <li><span class="specs__label">Composition</span><span class="specs__value">Cotton-based polymer</span></li>
+                        <li><span class="specs__label">Finish</span><span class="specs__value">Hand-polished</span></li>
+                        <li><span class="specs__label">UV Stability</span><span class="specs__value">Superior</span></li>
+                        <li><span class="specs__label">Flexibility</span><span class="specs__value">Memory-flex</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="specs__canvas-wrap scroll-reveal">
+                <canvas id="specs-canvas"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__content">
+            <p class="footer__brand">VELARO</p>
+            <p class="footer__copy">&copy; 2024 VELARO. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Checkout Overlay -->
+    <div class="checkout-overlay" id="checkout-overlay">
+        <div class="checkout" id="checkout">
+            <button class="checkout__close magnetic-btn" id="checkout-close">&times;</button>
+            <div class="checkout__header">
+                <h2>Checkout</h2>
+                <p class="checkout__summary">VELARO Titanium Frame &mdash; $890</p>
+            </div>
+            <form class="checkout__form" id="checkout-form">
+                <div class="form-group">
+                    <label for="checkout-name">Full Name</label>
+                    <input type="text" id="checkout-name" name="name" required placeholder="John Doe" autocomplete="name">
+                </div>
+                <div class="form-group">
+                    <label for="checkout-email">Email</label>
+                    <input type="email" id="checkout-email" name="email" required placeholder="john@example.com" autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="checkout-card">Card Number</label>
+                    <input type="text" id="checkout-card" name="card" required placeholder="4242 4242 4242 4242" maxlength="19" autocomplete="cc-number">
+                </div>
+                <div class="form-row">
+                    <div class="form-group form-group--half">
+                        <label for="checkout-expiry">Expiry</label>
+                        <input type="text" id="checkout-expiry" name="expiry" required placeholder="MM/YY" maxlength="5" autocomplete="cc-exp">
+                    </div>
+                    <div class="form-group form-group--half">
+                        <label for="checkout-cvc">CVC</label>
+                        <input type="text" id="checkout-cvc" name="cvc" required placeholder="123" maxlength="4" autocomplete="cc-csc">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="checkout-address">Shipping Address</label>
+                    <textarea id="checkout-address" name="address" required placeholder="123 Main St, City, Country" rows="3" autocomplete="street-address"></textarea>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full magnetic-btn">
+                    Complete Purchase &mdash; $890
+                </button>
+            </form>
+            <div class="checkout__success hidden" id="checkout-success">
+                <div class="checkout__success-icon">&#10003;</div>
+                <h3>Order Confirmed</h3>
+                <p>Your VELARO frames will arrive within 5-7 business days.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/materials.js"></script>
+    <script src="js/webgl-renderer.js"></script>
+    <script src="js/glasses-model.js"></script>
+    <script src="js/scroll-controller.js"></script>
+    <script src="js/micro-interactions.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
